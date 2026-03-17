@@ -5,7 +5,7 @@
             <div class="col-md-6">
                 <h1 class="text-center mb-4">Edit Listing</h1>
 
-                <form action="/listings/<%= list._id %>?_method=PUT" method="POST">
+                <form action="/listings/<%= list._id %>?_method=PUT" method="POST" enctype="multipart/form-data">
                     <!-- Title -->
                     <div class="mb-3">
                         <label class="form-label">Title</label>
@@ -20,11 +20,12 @@
                             class="form-control"><%= list.description %></textarea>
                     </div>
 
-                    <!-- Image URL and Location in separate row (optional) -->
+                    <!-- image file -->
                     <div class="mb-3">
-                        <label class="form-label">Image URL</label>
-                        <input name="listing[image]" type="text" class="form-control" value="<%= list.image %>">
+                        <label class="form-label">upload Image</label>
+                        <input name="image" type="file" class="form-control">
                     </div>
+
 
                     <div class="mb-3">
                         <label class="form-label">Location</label>

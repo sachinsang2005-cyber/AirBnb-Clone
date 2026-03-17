@@ -56,3 +56,12 @@ h1{
     padding: 1rem;
     border-top: 1px solid #ddd;
 }
+/* 
+#sign{
+    margin-left: 1150px;
+} */
+
+#filter i{
+    color: black;
+    margin: 15px;
+}

@@ -13,7 +13,7 @@
     </p>
 
     <% if (list.image) { %>
-        <img src="<%= list.image %>" alt="Image" width="250">
+        <img src="/<%= list.image %>" alt="Image" width="250">
         <% } %>
 
             <br><br>
@@ -22,4 +22,35 @@
             <form action="/listings/<%= list._id %>?_method=DELETE" method="POST" style="display:inline;">
                 <button type="submit" class="btn btn-primary btn-danger">Delete</button>
             </form>
+            <br><br>
+            <hr>
+            <h3 class="ml-3">Leave a Review</h3>
+            <form action="/listings/<%= list._id %>/reviews" method="POST">
+                <label for="rating">Rating:</label><br>
+                <input type="range" id="rating" name="review[rating]" min="1" max="5" class="form-control"><br><br>
+                <label for="comment">Comment:</label><br>
+                <textarea id="comment" name="review[comment]" cols="50" rows="5"></textarea><br><br>
+                <button type="submit" class="btn btn-outline btn-dark">Submit</button>
+            </form>
+
+
+            <hr>
+            <h3 class="ml-3">Reviews</h3>
+            <% if (list.reviews.length === 0) { %>
+                <p class="ml-3">No reviews yet.</p>
+            <% } %>
+
+            <% for (let review of list.reviews) { %>
+            <div class="card mb-3 ml-3" style="width: 30rem;">
+            <div class="card-body">
+                <h5 class="card-title">
+                    Rating: <%= review.rating %>/5
+                </h5>
+                    <p class="card-text">
+                    <%= review.comment %>
+            </p>
+        </div>
+    </div>
+<% } %>
+
 

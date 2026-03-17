@@ -12,24 +12,77 @@
 
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top border-bottom">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#"><i class="fa-regular fa-compass"></i></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
-            aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+   <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top border-bottom">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="#">
+            <i class="fa-regular fa-compass"></i>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarNav" aria-controls="navbarNav"
+            aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <!-- LEFT SIDE -->
             <div class="navbar-nav">
-                <a class="nav-link active" aria-current="page" href="/listings">Home</a>
-                <a class="nav-link" href="#">Features</a>
+                <a class="nav-link active" href="/listings">Explore</a>
                 <a class="nav-link" href="/listings/new">new Hotel</a>
             </div>
+
+
+
+            <!-- Center side -->
+            <form class="d-flex mx-auto form-label" role="search">
+                <input type="text" placeholder="search Hotel" style="border-radius: 15px; margin-right: 10px;">
+                <button class="btn btn-success"><i class="fa-solid fa-magnifying-glass" style="color: #ffff; margin-left: 5px; margin-right: 5px; border-radius: 15px;"></i>Search</button> 
+            </form>
+
+
+
+            <!-- RIGHT SIDE -->
+
+            <!-- ms and me stands for the margin start and end -->
+             <!-- ms-auto -->
+             <!-- Take all available space on the start side.-->
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/listings/signup">sign up</a>
+                <a class="nav-link" href="/listings/login">login</a>
+            </div>
+
         </div>
     </div>
 </nav>
 
-<h1>This is my travel Website</h1>
+
+
+<% if (success && success.length) { %>
+    <div class="alert alert-success">
+        <%= success %>
+        <button type="button" class="btn-close float-end" data-bs-dismiss="alert"></button>
+    </div>
+<% } %>
+
+<% if (error && error.length) { %>
+    <div class="alert alert-danger">
+        <%= error %>
+        <button type="button" class="btn-close float-end" data-bs-dismiss="alert"></button>
+    </div>
+<% } %>
+
+<div id="filter" class="flex mx-auto">
+    <i class="fa-solid fa-mountain"></i>
+    <i class="fa-solid fa-umbrella-beach"></i>
+    <i class="fa-solid fa-tree"></i>
+    <i class="fa-solid fa-campground"></i>
+    <i class="fa-solid fa-water"></i>
+    <i class="fa-solid fa-snowflake"></i>
+</div>
+
+<h1>Wonderlast</h1>
 <div class="container"><%- body %></div>
 
 <div class="footer">

@@ -5,7 +5,8 @@
             <div class="col-md-6">
                 <h1 class="text-center mb-4">Add New Listing</h1>
 
-                <form action="/listings" method="POST">
+                <form action="/listings" method="POST" enctype="multipart/form-data">
+                    <!-- this is used to make upload image -->
                     <!-- Title -->
                     <div class="mb-3">
                         <label for="listing[title]" class="form-label" required>Title</label>
@@ -28,10 +29,11 @@
 
 
 
-                    <!-- Image URL -->
+
+                    <!-- image file -->
                     <div class="mb-3">
-                        <label class="form-label">Image URL</label>
-                        <input name="listing[image]" type="text" class="form-control">
+                        <label class="form-label">upload Image</label>
+                        <input name="image" type="file" class="form-control">
                     </div>
 
                     <!-- Price and Country in one row -->
@@ -62,3 +64,16 @@
             </div>
         </div>
     </div>
+
+
+<!-- Multer is a Node.js middleware used for handling multipart/form-data,
+which is mainly used for uploading files (images, videos, documents).
+It is commonly used with Express to upload images from forms.
+Multer parses incoming form data and adds the uploaded file information
+It is mainly used for:
+ - Image upload
+ - Profile picture upload
+ - File attachments
+
+Multer works only with POST/PUT requests that use enctype="multipart/form-data"
+// npm install multer -->
